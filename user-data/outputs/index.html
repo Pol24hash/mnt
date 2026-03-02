@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Internship Hours Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="container">
+
+  <!-- ── Header ── -->
+  <header>
+    <div class="tag">Internship Tracker</div>
+    <h1>MY <span>HOURS</span><br>LOG</h1>
+  </header>
+
+  <!-- ── Stats ── -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-label">Total Hours</div>
+      <div class="stat-value" id="totalHours">0.00</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Sessions Logged</div>
+      <div class="stat-value secondary" id="totalSessions">0</div>
+    </div>
+    <div class="stat-card">
+    <div class="stat-label">Hours Remaining</div>
+    <div class="stat-value neutral" id="hoursRemaining">—</div>
+    </div>
+  </div>
+
+  <!-- ── Goal Bar ── -->
+  <div class="goal-row">
+    <span class="goal-label">Goal</span>
+    <div class="goal-input-wrap">
+      <input type="number" id="goalInput" value="240" min="1">
+      <span style="font-size:0.7rem;color:var(--muted)">hrs</span>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progressBar"></div>
+    </div>
+    <div class="goal-pct" id="goalPct">0%</div>
+  </div>
+
+  <!-- ── Log Form ── -->
+  <div class="log-section">
+    <div class="section-title">Log Hours</div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Date</label>
+        <input type="date" id="inputDate">
+      </div>
+      <div class="form-group">
+        <label>Time In</label>
+        <input type="time" id="inputIn">
+      </div>
+      <div class="form-group">
+        <label>Time Out</label>
+        <input type="time" id="inputOut">
+      </div>
+      <div class="form-group full">
+        <label>Notes (optional)</label>
+        <textarea id="inputNote" placeholder="What did you work on?"></textarea>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn" onclick="addEntry()">+ Add Entry</button>
+      <span id="formMsg" style="font-size:0.75rem;color:var(--accent);"></span>
+    </div>
+  </div>
+
+  <!-- ── Logs List ── -->
+  <div class="logs-section">
+    <div class="logs-header">
+      <div class="section-title" style="margin:0;flex:1">Logged Sessions</div>
+      <button class="btn-outline btn" onclick="clearAll()" style="font-size:0.7rem;padding:0.5rem 1rem;">Clear All</button>
+    </div>
+    <div id="logContainer">
+      <div class="empty-state">No sessions logged yet.<br>Add your first entry above.</div>
+    </div>
+  </div>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>
